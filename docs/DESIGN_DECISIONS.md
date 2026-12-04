@@ -50,6 +50,10 @@
 - Incoming deduplication is bounded in memory; direct messages and unrelated channels are ignored.
 - Automatic transmission remains disabled unless `radio.transmission_enabled` is explicitly true.
 - API requests are configurable by requests-per-minute; character transmissions use a random 3-5 second delay between, with configurable bounds.
+- Channel transmission retries use MeshCore `RX_LOG_DATA` for exact
+  channel/message/timestamp correlation and count unique packet hashes.
+- Each character reply is sent sequentially and the next reply waits until the
+  current reply receives an echo or exhausts retries.
 - Transmissions are sent once without uncertain-result retries.
 
 These statements describe implemented terminal-engine features. They do not imply completed MeshCore integration.

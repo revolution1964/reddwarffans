@@ -68,6 +68,7 @@ class MeshCoreRadio:
         self._meshcore_factory = meshcore_factory
         self.meshcore: Any | None = None
         self.channel_subscriptions: list[Any] = []
+        self.rx_log_subscriptions: list[Any] = []
         self._callback_tasks: set[asyncio.Task[Any]] = set()
         self._auto_fetch_started = False
         self.max_channels = 8
@@ -135,6 +136,13 @@ class MeshCoreRadio:
             )
 
         await self.refresh_device_info()
+        set_decrypt_channel_logs = getattr(
+            self.meshcore,
+            "set_decrypt_channel_logs",
+            None,
+        )
+        if callable(set_decrypt_channel_logs):
+            set_decrypt_channel_logs(True)
 
     async def _safe_disconnect_after_failed_connect(self) -> None:
         if self.meshcore is None:
@@ -156,6 +164,10 @@ class MeshCoreRadio:
             if callable(unsubscribe):
                 unsubscribe(subscription)
         self.channel_subscriptions.clear()
+        for subscription in self.rx_log_subscriptions:
+            if callable(unsubscribe):
+                unsubscribe(subscription)
+        self.rx_log_subscriptions.clear()
         for task in tuple(self._callback_tasks):
             task.cancel()
         if self._callback_tasks:
@@ -484,6 +496,35 @@ class MeshCoreRadio:
     def subscribe_direct_messages(self, callback: Callable[[dict[str, Any]], Any]) -> Any:
         return self._subscribe(EventType.CONTACT_MSG_RECV, callback)
 
+    def subscribe_rx_log_messages(self, callback: Callable[[dict[str, Any]], Any]) -> Any:
+        return self._subscribe_rx_log(EventType.RX_LOG_DATA, callback)
+
+    def _subscribe_rx_log(
+        self,
+        event_type: Any,
+        callback: Callable[[dict[str, Any]], Any],
+    ) -> Any:
+        if self.meshcore is None:
+            raise MeshCoreRadioError("Radio is not connected.")
+        if EventType is None:
+            raise MeshCoreRadioError("The meshcore package is not installed.")
+
+        def on_event(event: Any) -> Any:
+            payload = getattr(event, "payload", {}) or {}
+            if not isinstance(payload, dict):
+                payload = {"text": str(payload)}
+            safe_payload = self._safe_metadata(payload)
+            if asyncio.iscoroutinefunction(callback):
+                task = asyncio.create_task(callback(safe_payload))
+                self._callback_tasks.add(task)
+                task.add_done_callback(self._callback_tasks.discard)
+                return task
+            return callback(safe_payload)
+
+        subscription = self.meshcore.subscribe(event_type, on_event)
+        self.rx_log_subscriptions.append(subscription)
+        return subscription
+
     async def start_auto_message_fetching(self) -> None:
         if self.meshcore is None:
             raise MeshCoreRadioError("Radio is not connected.")
@@ -570,15 +611,25 @@ class MeshCoreRadio:
                 sanitized[key_text] = value
         return sanitized
 
-    async def send_channel_message(self, channel_index: int, message: str) -> dict[str, Any]:
+    async def send_channel_message(
+        self,
+        channel_index: int,
+        message: str,
+        timestamp: int | None = None,
+    ) -> dict[str, Any]:
         if self.meshcore is None:
             raise MeshCoreRadioError("Radio is not connected.")
         if not message.strip():
             raise MeshCoreRadioError("Channel message cannot be empty.")
         try:
-            result = await self.meshcore.commands.send_chan_msg(
-                channel_index, message
-            )
+            if timestamp is None:
+                result = await self.meshcore.commands.send_chan_msg(
+                    channel_index, message
+                )
+            else:
+                result = await self.meshcore.commands.send_chan_msg(
+                    channel_index, message, timestamp=timestamp
+                )
         except Exception as error:
             raise MeshCoreRadioError(
                 f"Could not send channel message: {error}"

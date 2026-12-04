@@ -110,8 +110,13 @@ class MockCommands:
             },
         )
 
-    async def send_chan_msg(self, channel_index: int, message: str):
-        self.sent_channel = (channel_index, message)
+    async def send_chan_msg(
+        self,
+        channel_index: int,
+        message: str,
+        timestamp: int | None = None,
+    ):
+        self.sent_channel = (channel_index, message, timestamp)
         return SimpleNamespace(type="message_sent", payload={"sent": True})
 
     async def send_msg(self, destination, message: str):
@@ -126,6 +131,10 @@ class MockMeshCore:
         self.disconnect_called = False
         self.subscriptions = []
         self.auto_fetch_started = False
+        self.channel_logs_decrypted = False
+
+    def set_decrypt_channel_logs(self, enabled: bool) -> None:
+        self.channel_logs_decrypted = enabled
 
     async def disconnect(self) -> None:
         self.disconnect_called = True
@@ -248,6 +257,7 @@ async def test_radio_info_and_set_radio_read_back(
 @pytest.mark.asyncio
 async def test_connect_reads_device_information(radio: MeshCoreRadio) -> None:
     await radio.connect()
+    assert radio._mock_meshcore.channel_logs_decrypted is True
     info = await radio.refresh_device_info()
     assert info == {
         "radio_name": "RedDwarfTest",
@@ -310,7 +320,18 @@ async def test_device_max_channels_limits_channel_reads(
 async def test_manual_channel_send(radio: MeshCoreRadio) -> None:
     await radio.connect()
     await radio.send_channel_message(0, "Hello")
-    assert radio._mock_meshcore.commands.sent_channel == (0, "Hello")
+    assert radio._mock_meshcore.commands.sent_channel == (0, "Hello", None)
+
+
+@pytest.mark.asyncio
+async def test_manual_channel_send_with_retry_timestamp(radio: MeshCoreRadio) -> None:
+    await radio.connect()
+    await radio.send_channel_message(0, "Hello", timestamp=1700000000)
+    assert radio._mock_meshcore.commands.sent_channel == (
+        0,
+        "Hello",
+        1700000000,
+    )
 
 
 @pytest.mark.asyncio

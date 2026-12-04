@@ -21,6 +21,12 @@ Response exchange size is configurable through `response_count_weights`.
 The default 25/50/25 values are preferences; the model may return one, two or
 three replies according to comedic quality.
 
+Channel transmission echo retries are configurable under `bot`. When enabled,
+the bot watches decrypted MeshCore `RX_LOG_DATA` entries and waits up to
+`channel_heard_timeout` before a randomized retry delay and up to
+`channel_max_retries` additional attempts. Each character reply completes before
+the next reply is transmitted.
+
 ## Comedy A/B comparison
 
 The isolated comparison tool runs mocked by default:

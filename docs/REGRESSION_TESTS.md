@@ -161,3 +161,8 @@ The radio test console must remain responsive while it is waiting for keyboard i
 - Multi-message exchanges wait a random configured 3-5 seconds between
   successfully transmitted character replies. Single replies have no inter-message delay.
 - Automated tests use mocked radio/provider objects and make no real API or RF calls.
+- Echo retry tests cover first, second and third successful attempts, exhaustion,
+  late echo cancellation, unrelated traffic, duplicate echoes and retry-disabled
+  operation.
+- Multi-character retry tests verify the first reply completes before the next
+  reply is transmitted and no reply retry occurs after later replies begin.
