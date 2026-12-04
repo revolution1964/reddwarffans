@@ -505,24 +505,6 @@ class OpenAIComedyProvider:
         if not replies:
             return payload
 
-        lead_index = next(
-            (
-                index
-                for index, reply in enumerate(replies)
-                if isinstance(reply, dict) and reply.get("character") == lead_character
-            ),
-            None,
-        )
-        if lead_index is not None:
-            lead_reply = replies.pop(lead_index)
-            replies.insert(0, lead_reply)
-        else:
-            first = replies[0]
-            if isinstance(first, dict):
-                first = first.copy()
-                first["character"] = lead_character
-                replies[0] = first
-
         updated = payload.copy()
         updated["replies"] = replies
         return updated

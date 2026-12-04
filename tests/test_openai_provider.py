@@ -356,8 +356,8 @@ def test_lead_preference_and_appearance_counters(
     }
     updated = provider._apply_lead_preference(payload, "Rimmer", 2)
     assert [reply["character"] for reply in updated["replies"]] == [
-        "Rimmer",
         "Lister",
+        "Rimmer",
     ]
 
     provider.character_appearance_counts["Rimmer"] = 1
@@ -374,7 +374,7 @@ def test_lead_preference_and_appearance_counters(
     }
 
 
-def test_selected_lead_is_moved_first_and_mismatch_is_logged(
+def test_generated_exchange_is_preserved_when_selected_lead_differs(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
@@ -402,8 +402,31 @@ def test_selected_lead_is_moved_first_and_mismatch_is_logged(
     with caplog.at_level(logging.INFO):
         result = provider.generate("Lister, settle the argument.")
 
-    assert result["replies"][0]["character"] == "Lister"
+    assert result["replies"][0]["character"] == "Rimmer"
+    assert result["replies"][1]["character"] == "Lister"
     assert "Lead character mismatch: selected=Lister generated=Rimmer" in caplog.text
+
+
+def test_generated_dialogue_is_never_relabelled(monkeypatch: pytest.MonkeyPatch) -> None:
+    provider = provider_without_api(monkeypatch)
+    payload = {
+        "replies": [
+            {
+                "character": "Rimmer",
+                "message": "I applied for G0RIMMER, my excellent vanity call sign.",
+            },
+            {
+                "character": "Lister",
+                "message": "That explains the queue.",
+            },
+        ]
+    }
+
+    preserved = provider._apply_lead_preference(payload, "Ace", 2)
+
+    assert preserved["replies"][0]["character"] == "Rimmer"
+    assert preserved["replies"][0]["message"].startswith("I applied for G0RIMMER")
+    assert preserved["replies"][1]["character"] == "Lister"
 
 
 def test_supporting_instruction_uses_weights_and_discourages_repetition(

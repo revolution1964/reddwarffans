@@ -117,6 +117,10 @@ Evaluate responses for:
 - The selected lead character is enforced as the first ordinary exchange reply.
 - Supporting characters use configured character weights and repeat-pair guidance.
 - Lead mismatches between model output and Python-selected lead are logged.
+- Model-generated character names and dialogue are preserved exactly; the provider
+  never relabels or reorders replies to force a selected lead.
+- A mismatch such as selected Ace/generated Rimmer remains a coherent Rimmer
+  exchange, including Rimmer-specific dialogue, and is reported in logs.
 - Repetition avoidance does not remove Rimmer or Lister when explicitly addressed
   or required for genuine conversation continuity.
 - A 20-message consecutive independent sequence containing `test` uses
