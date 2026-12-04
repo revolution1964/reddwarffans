@@ -1,0 +1,1317 @@
+{
+  "prompts": [
+    "Tell me a joke.",
+    "Rimmer, explain the chain of command.",
+    "Lister, what should we have for dinner?",
+    "Ace Rimmer, rescue us.",
+    "What operating system are you running?",
+    "Does this radio have good range?",
+    "What is Rimmer's greatest achievement?",
+    "Anybody awake?",
+    "Why did it take you so long?",
+    "Holly, is anyone in charge?",
+    "Are you guys real?",
+    "Can you tell me something funny?",
+    "We have found a shrinking teapot in Cargo Bay 9. What do we do?",
+    "Why has the coffee replicator declared itself captain?",
+    "Lister, can an invisible sandwich be considered lunch?",
+    "The ship's autopilot keeps apologizing in Morse code. Holly, explain.",
+    "Ace Rimmer, how do you rescue a stranded karaoke machine?",
+    "Rimmer, who invented the rule that trousers need labels?",
+    "Cat, what is the correct emergency uniform for a meteor shower?",
+    "Kryten, can the dustbin become an officer in an emergency?",
+    "Why did the vending machine promote itself to admiral?",
+    "Lister, describe the most useful object in a broken pocket universe."
+  ],
+  "seed": 1964,
+  "live": false,
+  "blind": true,
+  "test_mode": "independent",
+  "current_snapshot": "C:\\Users\\mark_\\Documents\\ChatGPT\\reddwarffans\\docs\\comedy_comparison\\current_director.txt",
+  "variants": {
+    "A": {
+      "variant": "A",
+      "character_distribution": {
+        "Cat": 0.1316,
+        "Rimmer": 0.2895,
+        "Lister": 0.2105,
+        "Ace": 0.1053,
+        "Kryten": 0.1842,
+        "Holly": 0.0789
+      },
+      "response_count_distribution": {
+        "2": 0.6364,
+        "1": 0.3182,
+        "3": 0.0455
+      },
+      "character_counts": {
+        "Cat": 5,
+        "Rimmer": 11,
+        "Lister": 8,
+        "Ace": 4,
+        "Kryten": 7,
+        "Holly": 3
+      },
+      "response_counts": {
+        "2": 14,
+        "1": 7,
+        "3": 1
+      },
+      "average_latency_seconds": 6.059090579087338e-06,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "interactions": [
+        {
+          "prompt": "Tell me a joke.",
+          "variant": "A",
+          "characters": [
+            "Cat",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Cat",
+              "message": "[mock A] Deterministic exchange for: Tell me a joke."
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Tell me a joke."
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Cat",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 5.889999920327682e-05
+        },
+        {
+          "prompt": "Rimmer, explain the chain of command.",
+          "variant": "A",
+          "characters": [
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Rimmer, explain the chain of command."
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Rimmer",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 6.099999154685065e-06
+        },
+        {
+          "prompt": "Lister, what should we have for dinner?",
+          "variant": "A",
+          "characters": [
+            "Lister"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock A] Deterministic exchange for: Lister, what should we have for dinner?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Lister",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.399998604436405e-06
+        },
+        {
+          "prompt": "Ace Rimmer, rescue us.",
+          "variant": "A",
+          "characters": [
+            "Ace",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Ace",
+              "message": "[mock A] Deterministic exchange for: Ace Rimmer, rescue us."
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Ace Rimmer, rescue us."
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Ace",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 4.300000000512227e-06
+        },
+        {
+          "prompt": "What operating system are you running?",
+          "variant": "A",
+          "characters": [
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Kryten",
+              "message": "[mock A] Deterministic exchange for: What operating system are you running?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Kryten",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 4.800000169780105e-06
+        },
+        {
+          "prompt": "Does this radio have good range?",
+          "variant": "A",
+          "characters": [
+            "Ace",
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Ace",
+              "message": "[mock A] Deterministic exchange for: Does this radio have good range?"
+            },
+            {
+              "character": "Kryten",
+              "message": "[mock A] Deterministic exchange for: Does this radio have good range?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Ace",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 4.999999873689376e-06
+        },
+        {
+          "prompt": "What is Rimmer's greatest achievement?",
+          "variant": "A",
+          "characters": [
+            "Rimmer",
+            "Cat"
+          ],
+          "dialogue": [
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: What is Rimmer's greatest achievement?"
+            },
+            {
+              "character": "Cat",
+              "message": "[mock A] Deterministic exchange for: What is Rimmer's greatest achievement?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Rimmer",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.499999027349986e-06
+        },
+        {
+          "prompt": "Anybody awake?",
+          "variant": "A",
+          "characters": [
+            "Kryten",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Kryten",
+              "message": "[mock A] Deterministic exchange for: Anybody awake?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Anybody awake?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Kryten",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 4.099998477613553e-06
+        },
+        {
+          "prompt": "Why did it take you so long?",
+          "variant": "A",
+          "characters": [
+            "Lister",
+            "Holly",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock A] Deterministic exchange for: Why did it take you so long?"
+            },
+            {
+              "character": "Holly",
+              "message": "[mock A] Deterministic exchange for: Why did it take you so long?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Why did it take you so long?"
+            }
+          ],
+          "response_count": 3,
+          "preferred_response_count": 3,
+          "actual_response_count": 3,
+          "selected_lead_character": "Lister",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 4.800000169780105e-06
+        },
+        {
+          "prompt": "Holly, is anyone in charge?",
+          "variant": "A",
+          "characters": [
+            "Holly",
+            "Ace"
+          ],
+          "dialogue": [
+            {
+              "character": "Holly",
+              "message": "[mock A] Deterministic exchange for: Holly, is anyone in charge?"
+            },
+            {
+              "character": "Ace",
+              "message": "[mock A] Deterministic exchange for: Holly, is anyone in charge?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Holly",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.800001311697997e-06
+        },
+        {
+          "prompt": "Are you guys real?",
+          "variant": "A",
+          "characters": [
+            "Lister",
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock A] Deterministic exchange for: Are you guys real?"
+            },
+            {
+              "character": "Kryten",
+              "message": "[mock A] Deterministic exchange for: Are you guys real?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Lister",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.600000127335079e-06
+        },
+        {
+          "prompt": "Can you tell me something funny?",
+          "variant": "A",
+          "characters": [
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Can you tell me something funny?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Rimmer",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.499999365885742e-06
+        },
+        {
+          "prompt": "We have found a shrinking teapot in Cargo Bay 9. What do we do?",
+          "variant": "A",
+          "characters": [
+            "Lister",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock A] Deterministic exchange for: We have found a shrinking teapot in Cargo Bay 9. What do we do?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: We have found a shrinking teapot in Cargo Bay 9. What do we do?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Lister",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.899998773704283e-06
+        },
+        {
+          "prompt": "Why has the coffee replicator declared itself captain?",
+          "variant": "A",
+          "characters": [
+            "Cat",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Cat",
+              "message": "[mock A] Deterministic exchange for: Why has the coffee replicator declared itself captain?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Why has the coffee replicator declared itself captain?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Cat",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.7999994927085936e-06
+        },
+        {
+          "prompt": "Lister, can an invisible sandwich be considered lunch?",
+          "variant": "A",
+          "characters": [
+            "Lister",
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock A] Deterministic exchange for: Lister, can an invisible sandwich be considered lunch?"
+            },
+            {
+              "character": "Kryten",
+              "message": "[mock A] Deterministic exchange for: Lister, can an invisible sandwich be considered lunch?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Lister",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.7999994927085936e-06
+        },
+        {
+          "prompt": "The ship's autopilot keeps apologizing in Morse code. Holly, explain.",
+          "variant": "A",
+          "characters": [
+            "Holly",
+            "Lister"
+          ],
+          "dialogue": [
+            {
+              "character": "Holly",
+              "message": "[mock A] Deterministic exchange for: The ship's autopilot keeps apologizing in Morse code. Holly, explain."
+            },
+            {
+              "character": "Lister",
+              "message": "[mock A] Deterministic exchange for: The ship's autopilot keeps apologizing in Morse code. Holly, explain."
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Holly",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.99999953515362e-06
+        },
+        {
+          "prompt": "Ace Rimmer, how do you rescue a stranded karaoke machine?",
+          "variant": "A",
+          "characters": [
+            "Ace"
+          ],
+          "dialogue": [
+            {
+              "character": "Ace",
+              "message": "[mock A] Deterministic exchange for: Ace Rimmer, how do you rescue a stranded karaoke machine?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Ace",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 1.8999999156221747e-06
+        },
+        {
+          "prompt": "Rimmer, who invented the rule that trousers need labels?",
+          "variant": "A",
+          "characters": [
+            "Rimmer",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Rimmer, who invented the rule that trousers need labels?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock A] Deterministic exchange for: Rimmer, who invented the rule that trousers need labels?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Rimmer",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.70000055024866e-06
+        },
+        {
+          "prompt": "Cat, what is the correct emergency uniform for a meteor shower?",
+          "variant": "A",
+          "characters": [
+            "Cat",
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Cat",
+              "message": "[mock A] Deterministic exchange for: Cat, what is the correct emergency uniform for a meteor shower?"
+            },
+            {
+              "character": "Kryten",
+              "message": "[mock A] Deterministic exchange for: Cat, what is the correct emergency uniform for a meteor shower?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Cat",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.0000010156072676e-06
+        },
+        {
+          "prompt": "Kryten, can the dustbin become an officer in an emergency?",
+          "variant": "A",
+          "characters": [
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Kryten",
+              "message": "[mock A] Deterministic exchange for: Kryten, can the dustbin become an officer in an emergency?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Kryten",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.2999993234407157e-06
+        },
+        {
+          "prompt": "Why did the vending machine promote itself to admiral?",
+          "variant": "A",
+          "characters": [
+            "Lister"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock A] Deterministic exchange for: Why did the vending machine promote itself to admiral?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Lister",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.600000127335079e-06
+        },
+        {
+          "prompt": "Lister, describe the most useful object in a broken pocket universe.",
+          "variant": "A",
+          "characters": [
+            "Lister",
+            "Cat"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock A] Deterministic exchange for: Lister, describe the most useful object in a broken pocket universe."
+            },
+            {
+              "character": "Cat",
+              "message": "[mock A] Deterministic exchange for: Lister, describe the most useful object in a broken pocket universe."
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Lister",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.499999027349986e-06
+        }
+      ]
+    },
+    "B": {
+      "variant": "B",
+      "character_distribution": {
+        "Cat": 0.1316,
+        "Rimmer": 0.2895,
+        "Lister": 0.2105,
+        "Ace": 0.1053,
+        "Kryten": 0.1842,
+        "Holly": 0.0789
+      },
+      "response_count_distribution": {
+        "2": 0.6364,
+        "1": 0.3182,
+        "3": 0.0455
+      },
+      "character_counts": {
+        "Cat": 5,
+        "Rimmer": 11,
+        "Lister": 8,
+        "Ace": 4,
+        "Kryten": 7,
+        "Holly": 3
+      },
+      "response_counts": {
+        "2": 14,
+        "1": 7,
+        "3": 1
+      },
+      "average_latency_seconds": 3.413636642852163e-06,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "interactions": [
+        {
+          "prompt": "Tell me a joke.",
+          "variant": "B",
+          "characters": [
+            "Cat",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Cat",
+              "message": "[mock B] Deterministic exchange for: Tell me a joke."
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Tell me a joke."
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Cat",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 1.5100000382517464e-05
+        },
+        {
+          "prompt": "Rimmer, explain the chain of command.",
+          "variant": "B",
+          "characters": [
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Rimmer, explain the chain of command."
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Rimmer",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.099999958067201e-06
+        },
+        {
+          "prompt": "Lister, what should we have for dinner?",
+          "variant": "B",
+          "characters": [
+            "Lister"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock B] Deterministic exchange for: Lister, what should we have for dinner?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Lister",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.200000380980782e-06
+        },
+        {
+          "prompt": "Ace Rimmer, rescue us.",
+          "variant": "B",
+          "characters": [
+            "Ace",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Ace",
+              "message": "[mock B] Deterministic exchange for: Ace Rimmer, rescue us."
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Ace Rimmer, rescue us."
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Ace",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.4000000848900527e-06
+        },
+        {
+          "prompt": "What operating system are you running?",
+          "variant": "B",
+          "characters": [
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Kryten",
+              "message": "[mock B] Deterministic exchange for: What operating system are you running?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Kryten",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.499999365885742e-06
+        },
+        {
+          "prompt": "Does this radio have good range?",
+          "variant": "B",
+          "characters": [
+            "Ace",
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Ace",
+              "message": "[mock B] Deterministic exchange for: Does this radio have good range?"
+            },
+            {
+              "character": "Kryten",
+              "message": "[mock B] Deterministic exchange for: Does this radio have good range?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Ace",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.7999998312443495e-06
+        },
+        {
+          "prompt": "What is Rimmer's greatest achievement?",
+          "variant": "B",
+          "characters": [
+            "Rimmer",
+            "Cat"
+          ],
+          "dialogue": [
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: What is Rimmer's greatest achievement?"
+            },
+            {
+              "character": "Cat",
+              "message": "[mock B] Deterministic exchange for: What is Rimmer's greatest achievement?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Rimmer",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.200000380980782e-06
+        },
+        {
+          "prompt": "Anybody awake?",
+          "variant": "B",
+          "characters": [
+            "Kryten",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Kryten",
+              "message": "[mock B] Deterministic exchange for: Anybody awake?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Anybody awake?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Kryten",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.300001480965875e-06
+        },
+        {
+          "prompt": "Why did it take you so long?",
+          "variant": "B",
+          "characters": [
+            "Lister",
+            "Holly",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock B] Deterministic exchange for: Why did it take you so long?"
+            },
+            {
+              "character": "Holly",
+              "message": "[mock B] Deterministic exchange for: Why did it take you so long?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Why did it take you so long?"
+            }
+          ],
+          "response_count": 3,
+          "preferred_response_count": 3,
+          "actual_response_count": 3,
+          "selected_lead_character": "Lister",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 4.300000000512227e-06
+        },
+        {
+          "prompt": "Holly, is anyone in charge?",
+          "variant": "B",
+          "characters": [
+            "Holly",
+            "Ace"
+          ],
+          "dialogue": [
+            {
+              "character": "Holly",
+              "message": "[mock B] Deterministic exchange for: Holly, is anyone in charge?"
+            },
+            {
+              "character": "Ace",
+              "message": "[mock B] Deterministic exchange for: Holly, is anyone in charge?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Holly",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.6000016077887267e-06
+        },
+        {
+          "prompt": "Are you guys real?",
+          "variant": "B",
+          "characters": [
+            "Lister",
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock B] Deterministic exchange for: Are you guys real?"
+            },
+            {
+              "character": "Kryten",
+              "message": "[mock B] Deterministic exchange for: Are you guys real?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Lister",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.1999989005271345e-06
+        },
+        {
+          "prompt": "Can you tell me something funny?",
+          "variant": "B",
+          "characters": [
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Can you tell me something funny?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Rimmer",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.099999958067201e-06
+        },
+        {
+          "prompt": "We have found a shrinking teapot in Cargo Bay 9. What do we do?",
+          "variant": "B",
+          "characters": [
+            "Lister",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock B] Deterministic exchange for: We have found a shrinking teapot in Cargo Bay 9. What do we do?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: We have found a shrinking teapot in Cargo Bay 9. What do we do?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Lister",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.7999998312443495e-06
+        },
+        {
+          "prompt": "Why has the coffee replicator declared itself captain?",
+          "variant": "B",
+          "characters": [
+            "Cat",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Cat",
+              "message": "[mock B] Deterministic exchange for: Why has the coffee replicator declared itself captain?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Why has the coffee replicator declared itself captain?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Cat",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.800001311697997e-06
+        },
+        {
+          "prompt": "Lister, can an invisible sandwich be considered lunch?",
+          "variant": "B",
+          "characters": [
+            "Lister",
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock B] Deterministic exchange for: Lister, can an invisible sandwich be considered lunch?"
+            },
+            {
+              "character": "Kryten",
+              "message": "[mock B] Deterministic exchange for: Lister, can an invisible sandwich be considered lunch?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Lister",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.4000000848900527e-06
+        },
+        {
+          "prompt": "The ship's autopilot keeps apologizing in Morse code. Holly, explain.",
+          "variant": "B",
+          "characters": [
+            "Holly",
+            "Lister"
+          ],
+          "dialogue": [
+            {
+              "character": "Holly",
+              "message": "[mock B] Deterministic exchange for: The ship's autopilot keeps apologizing in Morse code. Holly, explain."
+            },
+            {
+              "character": "Lister",
+              "message": "[mock B] Deterministic exchange for: The ship's autopilot keeps apologizing in Morse code. Holly, explain."
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Holly",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.9000002541579306e-06
+        },
+        {
+          "prompt": "Ace Rimmer, how do you rescue a stranded karaoke machine?",
+          "variant": "B",
+          "characters": [
+            "Ace"
+          ],
+          "dialogue": [
+            {
+              "character": "Ace",
+              "message": "[mock B] Deterministic exchange for: Ace Rimmer, how do you rescue a stranded karaoke machine?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Ace",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 1.5999994502635673e-06
+        },
+        {
+          "prompt": "Rimmer, who invented the rule that trousers need labels?",
+          "variant": "B",
+          "characters": [
+            "Rimmer",
+            "Rimmer"
+          ],
+          "dialogue": [
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Rimmer, who invented the rule that trousers need labels?"
+            },
+            {
+              "character": "Rimmer",
+              "message": "[mock B] Deterministic exchange for: Rimmer, who invented the rule that trousers need labels?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Rimmer",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.0000006770715117e-06
+        },
+        {
+          "prompt": "Cat, what is the correct emergency uniform for a meteor shower?",
+          "variant": "B",
+          "characters": [
+            "Cat",
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Cat",
+              "message": "[mock B] Deterministic exchange for: Cat, what is the correct emergency uniform for a meteor shower?"
+            },
+            {
+              "character": "Kryten",
+              "message": "[mock B] Deterministic exchange for: Cat, what is the correct emergency uniform for a meteor shower?"
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Cat",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.099999958067201e-06
+        },
+        {
+          "prompt": "Kryten, can the dustbin become an officer in an emergency?",
+          "variant": "B",
+          "characters": [
+            "Kryten"
+          ],
+          "dialogue": [
+            {
+              "character": "Kryten",
+              "message": "[mock B] Deterministic exchange for: Kryten, can the dustbin become an officer in an emergency?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Kryten",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.200000380980782e-06
+        },
+        {
+          "prompt": "Why did the vending machine promote itself to admiral?",
+          "variant": "B",
+          "characters": [
+            "Lister"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock B] Deterministic exchange for: Why did the vending machine promote itself to admiral?"
+            }
+          ],
+          "response_count": 1,
+          "preferred_response_count": 1,
+          "actual_response_count": 1,
+          "selected_lead_character": "Lister",
+          "selection_reason": "weighted_selection",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 3.200000719516538e-06
+        },
+        {
+          "prompt": "Lister, describe the most useful object in a broken pocket universe.",
+          "variant": "B",
+          "characters": [
+            "Lister",
+            "Cat"
+          ],
+          "dialogue": [
+            {
+              "character": "Lister",
+              "message": "[mock B] Deterministic exchange for: Lister, describe the most useful object in a broken pocket universe."
+            },
+            {
+              "character": "Cat",
+              "message": "[mock B] Deterministic exchange for: Lister, describe the most useful object in a broken pocket universe."
+            }
+          ],
+          "response_count": 2,
+          "preferred_response_count": 2,
+          "actual_response_count": 2,
+          "selected_lead_character": "Lister",
+          "selection_reason": "explicit_character",
+          "requested_model": "chat-latest",
+          "returned_model": "mock-api",
+          "test_mode": "independent",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "latency_seconds": 2.3000011424301192e-06
+        }
+      ]
+    }
+  }
+}

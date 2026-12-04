@@ -1,0 +1,6 @@
+openai>=1.99.0,<2
+python-dotenv>=1.0.0,<2
+PyYAML>=6.0,<7
+meshcore>=2.0.0,<3
+pyserial>=3.5,<4
+pytest-asyncio>=1.0.0,<2
