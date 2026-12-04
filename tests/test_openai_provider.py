@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import json
+import logging
 import random
 import pytest
 import yaml
@@ -101,11 +102,11 @@ def test_initial_configuration(monkeypatch: pytest.MonkeyPatch) -> None:
     assert provider.ace_guest_probability == 0.05
     assert config["character_weights"] == {
         "rimmer": 25,
-        "lister": 22,
-        "kryten": 28,
-        "cat": 15,
-        "holly": 5,
-        "ace": 5,
+        "lister": 25,
+        "kryten": 25,
+        "cat": 12,
+        "ace": 10,
+        "holly": 3,
     }
     assert config["response_count_weights"] == {1: 25, 2: 50, 3: 25}
 
@@ -113,11 +114,11 @@ def test_initial_configuration(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_character_weights_are_normalized(monkeypatch: pytest.MonkeyPatch) -> None:
     provider = provider_without_api(monkeypatch)
     assert provider.character_weights["rimmer"] == 0.25
-    assert provider.character_weights["lister"] == 0.22
-    assert provider.character_weights["kryten"] == 0.28
-    assert provider.character_weights["cat"] == 0.15
-    assert provider.character_weights["holly"] == 0.05
-    assert provider.character_weights["ace"] == 0.05
+    assert provider.character_weights["lister"] == 0.25
+    assert provider.character_weights["kryten"] == 0.25
+    assert provider.character_weights["cat"] == 0.12
+    assert provider.character_weights["holly"] == 0.03
+    assert provider.character_weights["ace"] == 0.10
 
 
 def test_weighted_lead_selection_uses_configured_weights(
@@ -241,12 +242,12 @@ def test_seeded_10000_independent_selections_match_effective_weights(
         counts[details["lead_character"]] += 1
 
     expected = {
-        "Rimmer": 0.25,
+        "Rimmer": provider.character_weights["rimmer"],
         "Lister": provider.character_weights["lister"],
         "Kryten": provider.character_weights["kryten"],
-        "Cat": 0.15,
-        "Holly": 0.05,
-        "Ace": 0.05,
+        "Cat": provider.character_weights["cat"],
+        "Holly": provider.character_weights["holly"],
+        "Ace": provider.character_weights["ace"],
     }
     for character, probability in expected.items():
         observed = counts[character] / 10000
@@ -317,7 +318,8 @@ def test_selection_instruction_prefers_without_exact_count(
     instruction = provider._selection_instruction("Lister", 2)
     assert "preferred exchange size is 2" in instruction
     assert "Produce exactly" not in instruction
-    assert "override undirected weighted lead" in instruction
+    assert "Lister must speak first" in instruction
+    assert "Supporting-character weighted preferences" in instruction
 
 
 @pytest.mark.parametrize(
@@ -370,6 +372,88 @@ def test_lead_preference_and_appearance_counters(
         "Holly": 0,
         "Ace": 0,
     }
+
+
+def test_selected_lead_is_moved_first_and_mismatch_is_logged(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    provider = provider_without_api(monkeypatch)
+    payload = {
+        "replies": [
+            {"character": "Rimmer", "message": "I am in charge."},
+            {"character": "Lister", "message": "Again."},
+        ]
+    }
+    mock_create = Mock(
+        return_value=SimpleNamespace(
+            output_text=json.dumps(payload),
+            usage=SimpleNamespace(
+                input_tokens=10,
+                output_tokens=10,
+                total_tokens=20,
+            ),
+        )
+    )
+    provider.client = SimpleNamespace(
+        responses=SimpleNamespace(create=mock_create)
+    )
+
+    with caplog.at_level(logging.INFO):
+        result = provider.generate("Lister, settle the argument.")
+
+    assert result["replies"][0]["character"] == "Lister"
+    assert "Lead character mismatch: selected=Lister generated=Rimmer" in caplog.text
+
+
+def test_supporting_instruction_uses_weights_and_discourages_repetition(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    provider = provider_without_api(monkeypatch)
+    provider.character_weights = {
+        "rimmer": 0.25,
+        "lister": 0.25,
+        "kryten": 0.25,
+        "cat": 0.12,
+        "holly": 0.03,
+        "ace": 0.10,
+    }
+    provider._record_validated_interaction(
+        "Tell me a joke.",
+        [
+            {"character": "Rimmer", "message": "I led it."},
+            {"character": "Lister", "message": "You followed it."},
+        ],
+    )
+    provider._record_validated_interaction(
+        "Another joke?",
+        [
+            {"character": "Rimmer", "message": "A second statement."},
+            {"character": "Lister", "message": "A second punchline."},
+        ],
+    )
+    instruction = provider._selection_instruction("Kryten", 2)
+    assert "Kryten must speak first" in instruction
+    assert "Supporting-character weighted preferences" in instruction
+    assert "Rimmer and Lister exchanges are welcome" in instruction
+    assert "Do not make Rimmer the subject" in instruction
+
+
+def test_rimmer_lister_pair_is_welcome_but_formula_is_discouraged(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    provider = provider_without_api(monkeypatch)
+    provider._record_validated_interaction(
+        "A cargo problem.",
+        [
+            {"character": "Rimmer", "message": "I have assessed it."},
+            {"character": "Lister", "message": "Naturally, badly."},
+        ],
+    )
+    instruction = provider._selection_instruction("Rimmer", 2)
+    assert "Rimmer and Lister exchanges are welcome" in instruction
+    assert "Rimmer-Lister" not in instruction
+    assert "Rimmer making a statement followed by Lister" in instruction
 
 
 def test_conversation_history_request_roles(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -412,16 +412,85 @@ class OpenAIComedyProvider:
         lead_character: str,
         reply_count: int,
     ) -> str:
+        supporting_weights = {
+            character: weight
+            for character, weight in (
+                ("Kryten", self.character_weights["kryten"]),
+                ("Rimmer", self.character_weights["rimmer"]),
+                ("Lister", self.character_weights["lister"]),
+                ("Cat", self.character_weights["cat"]),
+                ("Holly", self.character_weights["holly"]),
+                ("Ace", self.character_weights["ace"]),
+            )
+            if character != lead_character
+        }
+        supporting_order = ", ".join(
+            f"{character}={weight:.3f}"
+            for character, weight in sorted(
+                supporting_weights.items(),
+                key=lambda item: item[1],
+                reverse=True,
+            )
+        )
+
+        recent_pairs: dict[frozenset[str], int] = {}
+        recent_characters: list[str] = []
+        for interaction in reversed(self._conversation_history[-5:]):
+            reply_characters = [
+                reply["character"]
+                for reply in interaction.get("replies", [])
+                if reply.get("character")
+            ]
+            recent_characters.extend(reply_characters)
+            for left_index, left in enumerate(reply_characters):
+                for right in reply_characters[left_index + 1 :]:
+                    if left != right:
+                        pair = frozenset((left, right))
+                        recent_pairs[pair] = recent_pairs.get(pair, 0) + 1
+
+        repeated_pairs = [
+            "-".join(sorted(pair))
+            for pair, count in sorted(recent_pairs.items())
+            if count >= 2
+            and frozenset(pair) != frozenset(("Rimmer", "Lister"))
+        ]
+        pair_guidance = (
+            "Avoid these recently repeated pairings: "
+            + ", ".join(repeated_pairs)
+            + ". "
+            if repeated_pairs
+            else ""
+        )
+        recent_guidance = (
+            "Recent characters: "
+            + ", ".join(recent_characters[-10:])
+            + ". "
+            if recent_characters
+            else ""
+        )
+
         return (
             "SELECTION DIRECTIVE: "
             f"The lead speaking character is {lead_character}. "
+            f"{lead_character} must speak first in this ordinary exchange. "
+            "Explicitly addressed characters and genuine follow-up continuity "
+            "take precedence over weighted preferences. "
             f"The preferred exchange size is {reply_count} character reply"
             f"{'s' if reply_count != 1 else ''}. "
             "For this preference only, return one, two or three replies according "
-            "to comedic quality. The model may override undirected weighted lead "
-            "selection when another character would make a substantially better "
-            "miniature sitcom scene. Supporting characters are allowed flexibility; "
-            "keep Holly and Ace occasional."
+            "to comedic quality. Supporting-character weighted preferences are "
+            f"{supporting_order}. Use supporting characters naturally, not merely "
+            "to fill a quota. Rimmer and Lister exchanges are welcome and should "
+            "include varied leads, setups and relationships. Discourage the repetitive "
+            "formula of Rimmer making a statement followed by Lister delivering a "
+            "sarcastic punchline. "
+            "Do not make Rimmer the subject of every joke. Create humour from each "
+            "character's own personality, experience, weakness and relationships, "
+            "and allow exchanges that do not involve Rimmer or Lister. "
+            + pair_guidance
+            + recent_guidance
+            + "Keep Holly and Ace occasional. "
+            "Preserve safety overrides and real-world disclosure requirements."
         )
 
     @staticmethod
@@ -529,6 +598,25 @@ class OpenAIComedyProvider:
         total_usage = self._add_usage(total_usage, self._usage_from_response(response))
 
         payload = self._parse_response_payload(response)
+        generated_lead = None
+        if (
+            isinstance(payload, dict)
+            and isinstance(payload.get("replies"), list)
+            and payload["replies"]
+            and isinstance(payload["replies"][0], dict)
+        ):
+            generated_lead = payload["replies"][0].get("character")
+        if generated_lead and generated_lead != lead_character:
+            logging.info(
+                "Lead character mismatch: selected=%s generated=%s",
+                lead_character,
+                generated_lead,
+            )
+        payload = self._apply_lead_preference(
+            payload,
+            lead_character,
+            reply_count,
+        )
         replies = self._validate_or_request_correction(
             payload=payload,
             user_message=user_message,
@@ -561,6 +649,10 @@ class OpenAIComedyProvider:
             "requested_model": self.model,
             "returned_model": getattr(self, "last_returned_model_id", "unknown"),
             "lead_character": lead_character,
+            "generated_lead_character": generated_lead,
+            "lead_character_mismatch": bool(
+                generated_lead and generated_lead != lead_character
+            ),
             "selection_reason": lead_selection.get("reason", "fallback"),
             "preferred_response_count": reply_count,
             "actual_response_count": len(replies),
@@ -707,6 +799,25 @@ class OpenAIComedyProvider:
                 )
             )
             current_payload = self._parse_response_payload(response)
+            corrected_generated_lead = None
+            if (
+                isinstance(current_payload, dict)
+                and isinstance(current_payload.get("replies"), list)
+                and current_payload["replies"]
+                and isinstance(current_payload["replies"][0], dict)
+            ):
+                corrected_generated_lead = current_payload["replies"][0].get("character")
+            if corrected_generated_lead and corrected_generated_lead != lead_character:
+                logging.info(
+                    "Lead character mismatch: selected=%s generated=%s (correction)",
+                    lead_character,
+                    corrected_generated_lead,
+                )
+            current_payload = self._apply_lead_preference(
+                current_payload,
+                lead_character,
+                reply_count,
+            )
             try:
                 replies = self.validate_replies(current_payload)
                 return replies

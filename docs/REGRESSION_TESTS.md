@@ -114,6 +114,11 @@ Evaluate responses for:
 - Explicit character names override continuity and weighting.
 - Seeded 10,000-selection simulation verifies effective character proportions.
 - Consecutive undirected Holly/Ace lead selections are suppressed.
+- The selected lead character is enforced as the first ordinary exchange reply.
+- Supporting characters use configured character weights and repeat-pair guidance.
+- Lead mismatches between model output and Python-selected lead are logged.
+- Repetition avoidance does not remove Rimmer or Lister when explicitly addressed
+  or required for genuine conversation continuity.
 - A 20-message consecutive independent sequence containing `test` uses
   weighted lead selection and does not trigger continuity.
 - Identical text with unique RF sender/timestamp identities is accepted rather

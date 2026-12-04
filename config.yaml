@@ -22,11 +22,11 @@ comedy:
   ace_guest_probability: 0.05
 character_weights:
   rimmer: 25
-  lister: 22
-  kryten: 28
-  cat: 15
-  holly: 5
-  ace: 5
+  lister: 25
+  kryten: 25
+  cat: 12
+  ace: 10 
+  holly: 3
 response_count_weights:
   1: 25
   2: 50

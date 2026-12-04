@@ -1,0 +1,43 @@
+openai:
+  model: "chat-latest"
+  conversation_history_enabled: true
+  conversation_history_limit: 5
+
+radio:
+  max_message_length_bytes: 140
+  transmission_enabled: true
+  meshcore:
+    serial_port: "com3"
+    baud_rate: 115200
+    debug: false
+
+debug:
+  enabled: false
+
+offline:
+  fallback_implemented: false
+
+comedy:
+  max_character_replies: 3
+  ace_guest_probability: 0.05
+character_weights:
+  rimmer: 25
+  lister: 22
+  kryten: 28
+  cat: 15
+  holly: 5
+  ace: 5
+response_count_weights:
+  1: 25
+  2: 50
+  3: 25
+
+local_time:
+  timezone: "America/Chicago"
+
+bot:
+  channel_name: "#reddwarffans"
+  queue_size: 20
+  requests_per_minute: 10
+  transmission_delay_min_seconds: 3.0
+  transmission_delay_max_seconds: 5.0

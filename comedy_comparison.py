@@ -99,7 +99,15 @@ def mock_run(
 
     for prompt in prompts:
         started = time.perf_counter()
-        count = rng.choices([1, 2, 3], weights=[25, 50, 25])[0]
+        response_weights = config.get("response_count_weights", {1: 25, 2: 50, 3: 25})
+        count = rng.choices(
+            [1, 2, 3],
+            weights=[
+                response_weights.get(1, response_weights.get("1", 25)),
+                response_weights.get(2, response_weights.get("2", 50)),
+                response_weights.get(3, response_weights.get("3", 25)),
+            ],
+        )[0]
         explicit_match = None
         for explicit_character in (
             "Ace Rimmer",
@@ -120,9 +128,17 @@ def mock_run(
             selected = explicit_match
             selection_reason = "explicit_character"
         else:
+            character_weights = config.get("character_weights", {})
             selected = rng.choices(
                 ["Rimmer", "Lister", "Kryten", "Cat", "Holly", "Ace"],
-                weights=[25, 22, 28, 15, 5, 5],
+                weights=[
+                    character_weights.get("rimmer", 15),
+                    character_weights.get("lister", 15),
+                    character_weights.get("kryten", 45),
+                    character_weights.get("cat", 12),
+                    character_weights.get("holly", 3),
+                    character_weights.get("ace", 10),
+                ],
             )[0]
             selection_reason = "weighted_selection"
         characters = [selected]
@@ -150,6 +166,8 @@ def mock_run(
                 "preferred_response_count": count,
                 "actual_response_count": len(characters),
                 "selected_lead_character": selected,
+                "generated_lead_character": selected,
+                "lead_character_mismatch": False,
                 "selection_reason": selection_reason,
                 "requested_model": requested_model,
                 "returned_model": "mock-api",
@@ -225,6 +243,8 @@ async def live_run(
                 "preferred_response_count": result["preferred_response_count"],
                 "actual_response_count": result["actual_response_count"],
                 "selected_lead_character": result["lead_character"],
+                "generated_lead_character": result.get("generated_lead_character"),
+                "lead_character_mismatch": result.get("lead_character_mismatch", False),
                 "selection_reason": result["selection_reason"],
                 "requested_model": result["requested_model"],
                 "returned_model": result["returned_model"],
