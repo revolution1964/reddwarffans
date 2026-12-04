@@ -41,8 +41,3 @@ bot:
   requests_per_minute: 10
   transmission_delay_min_seconds: 3.0
   transmission_delay_max_seconds: 5.0
-  channel_retry_enabled: true
-  channel_heard_timeout: 3.0
-  channel_max_retries: 2
-  channel_retry_delay_min: 0.5
-  channel_retry_delay_max: 2.0

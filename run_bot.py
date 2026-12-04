@@ -47,18 +47,6 @@ class IncomingRequest:
     timestamp: str
 
 
-@dataclass
-class EchoTracker:
-    character: str
-    channel_index: int
-    channel_name: str
-    message: str
-    timestamps: set[int]
-    packet_ids: set[str]
-    future: asyncio.Future[int]
-    heard_count: int = 0
-
-
 class RedDwarfBot:
     def __init__(
         self,
@@ -74,12 +62,6 @@ class RedDwarfBot:
         transmission_delay_min_seconds: float = 3.0,
         transmission_delay_max_seconds: float = 5.0,
         delay_rng: Callable[[], float] | None = None,
-        channel_retry_enabled: bool = True,
-        channel_heard_timeout: float = 3.0,
-        channel_max_retries: int = 2,
-        channel_retry_delay_min: float = 0.5,
-        channel_retry_delay_max: float = 2.0,
-        retry_delay_rng: Callable[[], float] | None = None,
     ) -> None:
         self.radio = radio
         self.provider = provider
@@ -105,21 +87,6 @@ class RedDwarfBot:
                 self.transmission_delay_max_seconds,
             )
         )
-        self.channel_retry_enabled = channel_retry_enabled
-        self.channel_heard_timeout = max(0.0, channel_heard_timeout)
-        self.channel_max_retries = max(0, channel_max_retries)
-        self.channel_retry_delay_min = max(0.0, channel_retry_delay_min)
-        self.channel_retry_delay_max = max(
-            self.channel_retry_delay_min,
-            channel_retry_delay_max,
-        )
-        self._retry_delay_rng = retry_delay_rng or (
-            lambda: random.uniform(
-                self.channel_retry_delay_min,
-                self.channel_retry_delay_max,
-            )
-        )
-        self._active_echo_tracker: EchoTracker | None = None
         self.transmission_enabled = transmission_enabled
         self._seen: deque[str] = deque(maxlen=200)
         self._own_fingerprints: deque[str] = deque(maxlen=100)
@@ -139,81 +106,6 @@ class RedDwarfBot:
             self._worker_task.cancel()
             await asyncio.gather(self._worker_task, return_exceptions=True)
             self._worker_task = None
-        if self._active_echo_tracker is not None:
-            tracker = self._active_echo_tracker
-            if not tracker.future.done():
-                tracker.future.cancel()
-            self._active_echo_tracker = None
-
-    async def on_rx_log(self, payload: dict[str, Any]) -> None:
-        tracker = self._active_echo_tracker
-        if tracker is None:
-            return
-
-        channel_name = _sanitize(payload.get("chan_name"))
-        if channel_name and channel_name.casefold() != tracker.channel_name.casefold():
-            return
-        channel_index = payload.get("channel_idx", payload.get("channel_index"))
-        if channel_index is not None:
-            try:
-                if int(channel_index) != tracker.channel_index:
-                    return
-            except (TypeError, ValueError):
-                return
-
-        message = _sanitize(payload.get("message", payload.get("text", "")))
-        if message != tracker.message:
-            return
-        try:
-            packet_timestamp = int(payload.get("sender_timestamp"))
-        except (TypeError, ValueError):
-            packet_timestamp = None
-        if packet_timestamp is not None and packet_timestamp not in tracker.timestamps:
-            return
-
-        path_len = payload.get("path_len")
-        if path_len is not None:
-            try:
-                if int(path_len) <= 0:
-                    return
-            except (TypeError, ValueError):
-                return
-
-        packet_id = str(
-            payload.get("pkt_hash")
-            or payload.get("msg_hash")
-            or payload.get("raw_hex")
-            or payload.get("cipher_mac")
-            or ""
-        )
-        if not packet_id:
-            return
-        packet_path = str(
-            payload.get("path")
-            or payload.get("transport_code")
-            or payload.get("route_type")
-            or ""
-        )
-        echo_identity = packet_id + "|" + packet_path
-        if echo_identity in tracker.packet_ids:
-            return
-        tracker.packet_ids.add(echo_identity)
-        tracker.heard_count += 1
-        if not tracker.future.done():
-            tracker.future.set_result(tracker.heard_count)
-
-    async def _wait_for_echo(
-        self,
-        tracker: EchoTracker,
-        timeout: float,
-    ) -> int:
-        try:
-            return await asyncio.wait_for(
-                asyncio.shield(tracker.future),
-                timeout=timeout,
-            )
-        except asyncio.TimeoutError:
-            return 0
 
     async def on_channel_message(self, payload: dict[str, Any]) -> None:
         channel_index = payload.get("channel_idx", payload.get("channel_index"))
@@ -327,117 +219,6 @@ class RedDwarfBot:
         if elapsed < minimum_interval:
             await asyncio.sleep(minimum_interval - elapsed)
 
-    async def _send_character_with_retries(
-        self,
-        character: str,
-        normalized_message: str,
-        byte_length: int,
-    ) -> bool:
-        if not self.channel_retry_enabled:
-            await self.radio.send_channel_message(
-                self.channel_index,
-                normalized_message,
-            )
-            logging.info(
-                "TX %s: transmission sent channel=%s bytes=%s "
-                "(echo retries disabled)",
-                character,
-                self.channel_index,
-                byte_length,
-            )
-            return True
-
-        loop = asyncio.get_running_loop()
-        base_timestamp = int(time.time())
-        tracker = EchoTracker(
-            character=character,
-            channel_index=self.channel_index,
-            channel_name=self.channel_name,
-            message=normalized_message,
-            timestamps={base_timestamp},
-            packet_ids=set(),
-            future=loop.create_future(),
-        )
-        self._active_echo_tracker = tracker
-        total_attempts = 1 + self.channel_max_retries
-
-        for attempt in range(1, total_attempts + 1):
-            timestamp = base_timestamp + (attempt - 1)
-            tracker.timestamps.add(timestamp)
-            started = time.monotonic()
-            try:
-                await self.radio.send_channel_message(
-                    self.channel_index,
-                    normalized_message,
-                    timestamp=timestamp,
-                )
-            except MeshCoreRadioError as error:
-                logging.error("TX %s: attempt %s/%s failed: %s",
-                              character, attempt, total_attempts, _sanitize(error))
-                if attempt >= total_attempts:
-                    self._active_echo_tracker = None
-                    return False
-                continue
-
-            logging.info(
-                "TX %s: Attempt %s/%s",
-                character,
-                attempt,
-                total_attempts,
-            )
-            heard_count = await self._wait_for_echo(
-                tracker,
-                self.channel_heard_timeout,
-            )
-            elapsed = time.monotonic() - started
-            if heard_count > 0:
-                logging.info(
-                    "TX %s: Heard %s repeat%s after %.1fs",
-                    character,
-                    heard_count,
-                    "" if heard_count == 1 else "s",
-                    elapsed,
-                )
-                logging.info("TX %s: Transmission confirmed", character)
-                self._active_echo_tracker = None
-                return True
-
-            logging.warning(
-                "TX %s: No repeats heard after %.1fs",
-                character,
-                self.channel_heard_timeout,
-            )
-            if attempt >= total_attempts:
-                logging.warning(
-                    "TX %s: No repeater echo after %s attempts; retries exhausted",
-                    character,
-                    total_attempts,
-                )
-                self._active_echo_tracker = None
-                return False
-
-            delay = float(self._retry_delay_rng())
-            logging.info(
-                "TX %s: Retrying in %.1fs",
-                character,
-                delay,
-            )
-            heard_count = await self._wait_for_echo(tracker, delay)
-            if heard_count > 0:
-                logging.info(
-                    "TX %s: Heard %s repeat%s after %.1fs",
-                    character,
-                    heard_count,
-                    "" if heard_count == 1 else "s",
-                    time.monotonic() - started,
-                )
-                logging.info("TX %s: Transmission confirmed", character)
-                self._active_echo_tracker = None
-                return True
-
-        self._active_echo_tracker = None
-        return False
-
     async def _process_queue(self) -> None:
         while True:
             request = await self.queue.get()
@@ -505,32 +286,15 @@ class RedDwarfBot:
             ).hexdigest()
             self._own_fingerprints.append(fingerprint)
             try:
-                transmission_completed = await self._send_character_with_retries(
-                    character,
+                await self.radio.send_channel_message(
+                    self.channel_index,
                     normalized,
+                )
+                logging.info(
+                    "Transmission status: sent channel=%s bytes=%s",
+                    self.channel_index,
                     byte_length,
                 )
-                if transmission_completed:
-                    if self.channel_retry_enabled:
-                        logging.info(
-                            "Transmission status: sent channel=%s bytes=%s confirmed",
-                            self.channel_index,
-                            byte_length,
-                        )
-                    else:
-                        logging.info(
-                            "Transmission status: sent channel=%s bytes=%s "
-                            "echo monitoring disabled",
-                            self.channel_index,
-                            byte_length,
-                        )
-                else:
-                    logging.warning(
-                        "Transmission status: sent channel=%s bytes=%s "
-                        "attempts complete, no confirmed echo",
-                        self.channel_index,
-                        byte_length,
-                    )
             except MeshCoreRadioError as error:
                 logging.error("Transmission failed: %s", _sanitize(error))
                 continue
@@ -649,24 +413,8 @@ async def async_main(
             transmission_enabled=bool(
                 radio_config.get("transmission_enabled", False)
             ),
-            channel_retry_enabled=bool(
-                bot_config.get("channel_retry_enabled", True)
-            ),
-            channel_heard_timeout=float(
-                bot_config.get("channel_heard_timeout", 3.0)
-            ),
-            channel_max_retries=int(
-                bot_config.get("channel_max_retries", 2)
-            ),
-            channel_retry_delay_min=float(
-                bot_config.get("channel_retry_delay_min", 0.5)
-            ),
-            channel_retry_delay_max=float(
-                bot_config.get("channel_retry_delay_max", 2.0)
-            ),
         )
         radio.subscribe_channel_messages(bot.on_channel_message)
-        radio.subscribe_rx_log_messages(bot.on_rx_log)
         await radio.start_auto_message_fetching()
         await bot.start()
         logging.info(

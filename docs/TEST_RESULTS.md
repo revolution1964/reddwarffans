@@ -175,26 +175,3 @@ Automated mocked tests cover:
 No automated test makes a real OpenAI request or sends a physical MeshCore
 transmission. Live USB, RF, channel and asynchronous incoming-message behavior
 was previously validated on physical hardware.
-
-## Channel echo retry investigation
-
-The installed `meshcore_py` package exposes `RX_LOG_DATA` and decrypts channel
-traffic when `set_decrypt_channel_logs(True)` is enabled and channel secrets
-have been read. Parsed log records include channel name, message text, sender
-timestamp, packet hash, message hash and route/path length.
-
-Echo confirmation therefore correlates exact channel and exact message text,
-sender timestamp, and unique packet/hash identifiers. It does not treat
-`MSG_SENT` or serial command success as repeater confirmation.
-
-The official library has no public repeater-echo count API. This implementation
-uses packet log data and unique hash/path observations. Firmware or companion
-versions that do not emit decrypted, stable packet/message fields cannot
-provide reliable echo confirmation; in that case retries should be disabled
-with `channel_retry_enabled: false`.
-
-Live testing may show retries despite visible messages if the companion does
-not expose a reliable repeater echo. Local-origin RX records are excluded using
-zero-hop/path data, while repeated copies require exact channel, message,
-timestamp, packet identity and a nonzero path. If the firmware does not populate
-those fields consistently, retry confirmation cannot be inferred safely.

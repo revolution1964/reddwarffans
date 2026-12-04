@@ -109,11 +109,6 @@ def test_initial_configuration(monkeypatch: pytest.MonkeyPatch) -> None:
         "holly": 3,
     }
     assert config["response_count_weights"] == {1: 25, 2: 50, 3: 25}
-    assert config["bot"]["channel_retry_enabled"] is True
-    assert config["bot"]["channel_heard_timeout"] == 3.0
-    assert config["bot"]["channel_max_retries"] == 2
-    assert config["bot"]["channel_retry_delay_min"] == 0.5
-    assert config["bot"]["channel_retry_delay_max"] == 2.0
 
 
 def test_character_weights_are_normalized(monkeypatch: pytest.MonkeyPatch) -> None:
