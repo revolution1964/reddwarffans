@@ -348,6 +348,68 @@ async def test_duplicate_echoes_count_once() -> None:
 
 
 @pytest.mark.asyncio
+async def test_local_origin_packet_with_zero_path_is_not_a_repeater_echo() -> None:
+    radio = MockRadio()
+    bot = make_bot(
+        radio=radio,
+        channel_retry_enabled=True,
+        channel_heard_timeout=0.001,
+        channel_max_retries=0,
+    )
+    loop = asyncio.get_running_loop()
+    bot._active_echo_tracker = EchoTracker(
+        character="Kryten",
+        channel_index=3,
+        channel_name="#reddwarffans",
+        message="Kryten: Test.",
+        timestamps={500},
+        packet_ids=set(),
+        future=loop.create_future(),
+    )
+    await bot.on_rx_log(
+        {
+            "chan_name": "#reddwarffans",
+            "message": "Kryten: Test.",
+            "sender_timestamp": 500,
+            "pkt_hash": "local-origin",
+            "path_len": 0,
+        }
+    )
+    assert bot._active_echo_tracker.future.done() is False
+
+
+@pytest.mark.asyncio
+async def test_same_packet_via_different_paths_counts_as_two_repeats() -> None:
+    radio = MockRadio()
+    bot = make_bot(
+        radio=radio,
+        channel_retry_enabled=True,
+        channel_heard_timeout=0.05,
+        channel_max_retries=1,
+    )
+    loop = asyncio.get_running_loop()
+    bot._active_echo_tracker = EchoTracker(
+        character="Lister",
+        channel_index=3,
+        channel_name="#reddwarffans",
+        message="Lister: Test.",
+        timestamps={501},
+        packet_ids=set(),
+        future=loop.create_future(),
+    )
+    base = {
+        "chan_name": "#reddwarffans",
+        "message": "Lister: Test.",
+        "sender_timestamp": 501,
+        "pkt_hash": "shared-packet",
+        "path_len": 1,
+    }
+    await bot.on_rx_log({**base, "path": "aa"})
+    await bot.on_rx_log({**base, "path": "bb"})
+    assert bot._active_echo_tracker.heard_count == 2
+
+
+@pytest.mark.asyncio
 async def test_multiple_character_replies_wait_for_retries_in_order() -> None:
     radio = MockRadio()
     bot = make_bot(

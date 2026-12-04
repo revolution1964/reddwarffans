@@ -192,3 +192,9 @@ uses packet log data and unique hash/path observations. Firmware or companion
 versions that do not emit decrypted, stable packet/message fields cannot
 provide reliable echo confirmation; in that case retries should be disabled
 with `channel_retry_enabled: false`.
+
+Live testing may show retries despite visible messages if the companion does
+not expose a reliable repeater echo. Local-origin RX records are excluded using
+zero-hop/path data, while repeated copies require exact channel, message,
+timestamp, packet identity and a nonzero path. If the firmware does not populate
+those fields consistently, retry confirmation cannot be inferred safely.

@@ -186,10 +186,18 @@ class RedDwarfBot:
             or payload.get("cipher_mac")
             or ""
         )
-        if packet_id:
-            if packet_id in tracker.packet_ids:
-                return
-            tracker.packet_ids.add(packet_id)
+        if not packet_id:
+            return
+        packet_path = str(
+            payload.get("path")
+            or payload.get("transport_code")
+            or payload.get("route_type")
+            or ""
+        )
+        echo_identity = packet_id + "|" + packet_path
+        if echo_identity in tracker.packet_ids:
+            return
+        tracker.packet_ids.add(echo_identity)
         tracker.heard_count += 1
         if not tracker.future.done():
             tracker.future.set_result(tracker.heard_count)
